@@ -1,0 +1,558 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ShieldCheck, 
+  ArrowRight, 
+  Sun, 
+  Moon, 
+  LogIn, 
+  UserPlus, 
+  Home, 
+  Briefcase, 
+  Info, 
+  BookOpen, 
+  Mail, 
+  Settings, 
+  LogOut, 
+  ChevronLeft, 
+  Menu, 
+  Sparkles, 
+  Code2, 
+  ShieldAlert, 
+  Cloud, 
+  MailWarning, 
+  Phone, 
+  XCircle,
+  Monitor,
+  CheckCircle2,
+  UserCircle,
+  RefreshCw,
+  Trash2,
+  Bell
+} from 'lucide-react';
+
+const IonIcon = ({ name, className = "" }) => {
+  const iconMap = {
+    'logo-windows': <Monitor className={className} />,
+    'shield-checkmark-outline': <ShieldCheck className={className} />,
+    'arrow-forward-outline': <ArrowRight className={className} />,
+    'sunny-outline': <Sun className={className} />,
+    'moon-outline': <Moon className={className} />,
+    'home-outline': <Home className={className} />,
+    'briefcase-outline': <Briefcase className={className} />,
+    'information-circle-outline': <Info className={className} />,
+    'book-outline': <BookOpen className={className} />,
+    'mail-outline': <Mail className={className} />,
+    'settings-outline': <Settings className={className} />,
+    'log-out-outline': <LogOut className={className} />,
+    'chevron-back-outline': <ChevronLeft className={className} />,
+    'menu-outline': <Menu className={className} />,
+    'sparkles': <Sparkles className={className} />,
+    'business-outline': <Briefcase className={className} />,
+    'code-slash-outline': <Code2 className={className} />,
+    'shield-lock-outline': <ShieldAlert className={className} />,
+    'cloud-done-outline': <Cloud className={className} />,
+    'mail-unread-outline': <MailWarning className={className} />,
+    'call-outline': <Phone className={className} />,
+    'close-circle-outline': <XCircle className={className} />,
+    'user-outline': <UserCircle className={className} />
+  };
+  return iconMap[name] || <Monitor className={className} />;
+};
+
+const Win11Symbol = ({ className = "w-16 h-16" }) => (
+  <div className={`grid grid-cols-2 gap-1 ${className}`}>
+    <div className="bg-white opacity-90 rounded-sm"></div>
+    <div className="bg-white opacity-90 rounded-sm"></div>
+    <div className="bg-white opacity-90 rounded-sm"></div>
+    <div className="bg-white opacity-90 rounded-sm"></div>
+  </div>
+);
+
+export default function App() {
+  const [view, setView] = useState('title'); 
+  const [authView, setAuthView] = useState('login'); 
+  const [mainTab, setMainTab] = useState('home');
+  const [loadingProgress, setLoadingProgress] = useState(0);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [user, setUser] = useState(null); 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [systemMessage, setSystemMessage] = useState(null);
+  
+  useEffect(() => {
+    if (view === 'title') {
+      const timer = setTimeout(() => setView('loading'), 1500);
+      return () => clearTimeout(timer);
+    }
+    if (view === 'loading') {
+      setLoadingProgress(0);
+      const interval = setInterval(() => {
+        setLoadingProgress(prev => {
+          if (prev >= 100) {
+            clearInterval(interval);
+            setTimeout(() => setView('terms'), 500);
+            return 100;
+          }
+          return prev + 10;
+        });
+      }, 50);
+      return () => clearInterval(interval);
+    }
+  }, [view]);
+
+  const showNotification = (msg, type = "success") => {
+    setSystemMessage({ text: msg, type });
+    setTimeout(() => setSystemMessage(null), 3000);
+  };
+
+  const handleFlushSession = () => {
+    setUser(null);
+    setView('auth');
+    setMainTab('home');
+    showNotification("Session flushed successfully.");
+  };
+
+  const handleResetProgress = () => {
+    showNotification("Learning progress has been reset.");
+  };
+
+  const handleDeleteAccount = () => {
+    setUser(null);
+    setMainTab('home');
+    setView('title');
+    // Simulating deep deletion
+    showNotification("Account and data permanently deleted.", "danger");
+  };
+
+  const WINDOWS_VERSIONS = [
+    {
+      version: "21H2",
+      codeName: "Sun Valley",
+      release: "Oct 2021",
+      features: ["Mica Material", "New Start Menu", "Snap Layouts", "WSA Support"],
+      functions: "The original release focused on visual rejuvenation and hardware-based security via TPM 2.0.",
+      technical: "Build 22000. Introduced Windows App SDK.",
+      image: "https://images.unsplash.com/photo-1633412802994-5c058f151b66?w=400&q=80"
+    },
+    {
+      version: "22H2",
+      codeName: "Sun Valley 2",
+      release: "Sept 2022",
+      features: ["Explorer Tabs", "Do Not Disturb", "Smart App Control"],
+      functions: "Refined user experience with File Explorer tabs and focus sessions.",
+      technical: "Build 22621. Live Captions added.",
+      image: "https://images.unsplash.com/photo-1664575185263-424d5570076a?w=400&q=80"
+    },
+    {
+      version: "23H2",
+      codeName: "Sun Valley 3",
+      release: "Oct 2023",
+      features: ["Copilot AI", "RAR Native Support", "Volume Mixer"],
+      functions: "Integrated AI assistance directly into the desktop environment.",
+      technical: "Build 22631. AI-powered shell updates.",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80"
+    },
+    {
+      version: "24H2",
+      codeName: "Germanium",
+      release: "Sept 2024",
+      features: ["Sudo for Windows", "Rust in Kernel", "Wi-Fi 7"],
+      functions: "A major platform shift emphasizing memory safety and NPU hardware support.",
+      technical: "Build 26100. Rust-based kernel components.",
+      image: "https://images.unsplash.com/photo-1624555130581-1d9cca783bc0?w=400&q=80"
+    },
+    {
+      version: "25H2",
+      codeName: "Dilithium",
+      release: "Future 2025",
+      features: ["Modular Shell", "Contextual AI", "Instant Resume"],
+      functions: "Projected modular architecture for faster, lighter system updates.",
+      technical: "Build 27xxx Series. Experimental branch.",
+      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=80"
+    }
+  ];
+
+  if (view === 'title') {
+    return (
+      <div className="fixed inset-0 bg-white flex flex-col items-center justify-center animate-in fade-in duration-1000">
+        <div className="text-green-600 mb-6 scale-150 animate-pulse">
+          <IonIcon name="logo-windows" className="w-24 h-24" />
+        </div>
+        <h1 className="text-6xl font-black text-gray-900 tracking-tighter">WINHUB</h1>
+        <div className="h-1 w-24 bg-green-600 mt-4 rounded-full"></div>
+        <p className="text-gray-400 font-bold tracking-[0.3em] mt-4 uppercase text-xs">Learning Portal</p>
+      </div>
+    );
+  }
+
+  if (view === 'loading') {
+    return (
+      <div className="fixed inset-0 bg-white flex flex-col items-center justify-center p-8">
+        <div className="w-full max-w-sm bg-gray-100 h-2 rounded-full overflow-hidden mb-6">
+          <div className="bg-green-600 h-full transition-all duration-300" style={{ width: `${loadingProgress}%` }} />
+        </div>
+        <p className="text-gray-500 font-mono text-sm tracking-tighter">Initializing Academy Environment... {loadingProgress}%</p>
+      </div>
+    );
+  }
+
+  const SetupLayout = ({ children, title, subtitle, nextView }) => (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="max-w-xl w-full bg-white rounded-[3rem] shadow-2xl p-10 border border-gray-100 animate-in slide-in-from-bottom-8 duration-500">
+        <div className="flex items-center gap-5 mb-8">
+          <div className="bg-green-600 text-white p-4 rounded-[1.5rem] shadow-lg shadow-green-100">
+            <IonIcon name="shield-checkmark-outline" className="text-3xl" />
+          </div>
+          <div>
+            <h2 className="text-3xl font-black text-gray-900">{title}</h2>
+            <p className="text-gray-500 font-medium">{subtitle}</p>
+          </div>
+        </div>
+        <div className="max-h-96 overflow-y-auto mb-10 text-gray-600 text-sm leading-relaxed space-y-4 pr-3 custom-scrollbar border-y border-gray-50 py-4">
+          {children}
+        </div>
+        <button 
+          onClick={() => setView(nextView)}
+          className="w-full py-5 bg-green-600 text-white rounded-2xl font-black text-lg hover:bg-green-700 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3 shadow-xl shadow-green-50"
+        >
+          Agree & Continue <IonIcon name="arrow-forward-outline" />
+        </button>
+      </div>
+    </div>
+  );
+
+  if (view === 'terms') return (
+    <SetupLayout title="Terms of Service" subtitle="Educational Guidelines" nextView="privacy">
+      <p className="font-black text-gray-900 mb-1">1. Acceptance of Terms</p>
+      <p>By accessing WinHub Academy, you agree to these terms. This portal is for educational purposes regarding Windows OS internals.</p>
+      <p className="font-black text-gray-900 mb-1">2. Use License</p>
+      <p>Permission is granted for personal, non-commercial transitory viewing of the academy materials only.</p>
+      <p className="font-black text-gray-900 mb-1">3. Academic Integrity</p>
+      <p>Users must use their real credentials for certification tracking. Use of bots or scripts is strictly prohibited.</p>
+      <p className="font-black text-gray-900 mb-1">4. Disclaimer</p>
+      <p>The materials are provided 'as is'. WinHub makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties.</p>
+    </SetupLayout>
+  );
+
+  if (view === 'privacy') return (
+    <SetupLayout title="Privacy Policy" subtitle="Your Data & Protection" nextView="theme-setup">
+      <p className="font-black text-gray-900 mb-1">1. Information Collection</p>
+      <p>We collect your Name, Surname, and Date of Birth to customize your learning certificates and track your curriculum path.</p>
+      <p className="font-black text-gray-900 mb-1">2. Data Storage</p>
+      <p>All data is stored locally and securely synced via enterprise-grade encryption. We do not share your profile with third-party marketers.</p>
+      <p className="font-black text-gray-900 mb-1">3. Rights of Access</p>
+      <p>You may delete your data at any time via the Settings panel within the application dashboard.</p>
+    </SetupLayout>
+  );
+
+  if (view === 'theme-setup') {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+        <div className="max-w-xl w-full bg-white rounded-[3rem] shadow-2xl p-10 border border-gray-100 text-center">
+          <h2 className="text-3xl font-black text-gray-900 mb-6">Finalize Theme</h2>
+          <div className="grid grid-cols-2 gap-6 mb-10">
+            <button onClick={() => setIsDarkMode(false)} className={`p-6 rounded-3xl border-4 transition-all ${!isDarkMode ? 'border-green-600 bg-green-50' : 'border-gray-100 hover:border-green-200'}`}>
+              <IonIcon name="sunny-outline" className="text-4xl" /><p className="font-bold">Light</p>
+            </button>
+            <button onClick={() => setIsDarkMode(true)} className={`p-6 rounded-3xl border-4 transition-all ${isDarkMode ? 'border-green-600 bg-gray-900 text-white' : 'border-gray-100 hover:border-green-200'}`}>
+              <IonIcon name="moon-outline" className="text-4xl" /><p className="font-bold">Dark</p>
+            </button>
+          </div>
+          <button onClick={() => setView('auth')} className="w-full py-5 bg-green-600 text-white rounded-2xl font-black shadow-lg">Finalize & Continue</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (view === 'auth') {
+    return (
+      <div className="min-h-screen flex flex-col md:flex-row bg-white">
+        <div className="md:w-1/2 bg-green-600 flex flex-col items-center justify-center p-12 text-white text-center relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+             <div className="grid grid-cols-4 gap-20 p-20 scale-150">
+               {[...Array(12)].map((_, i) => <Win11Symbol key={i} className="w-24 h-24" />)}
+             </div>
+          </div>
+          <Win11Symbol className="w-32 h-32 mb-8 drop-shadow-2xl animate-in zoom-in duration-700" />
+          <h2 className="text-5xl font-black mb-4 tracking-tighter">WinHub Academy</h2>
+          <p className="max-w-xs text-green-50 font-medium text-lg">Secure Access to Windows 11 Learning Modules</p>
+        </div>
+
+        <div className="md:w-1/2 flex items-center justify-center p-8 bg-white">
+          <div className="max-w-md w-full">
+            {authView === 'login' && (
+              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="bg-green-600 p-2 rounded-lg"><Win11Symbol className="w-6 h-6" /></div>
+                  <h3 className="text-4xl font-black text-gray-900 tracking-tighter">Log In</h3>
+                </div>
+                <div className="space-y-4">
+                  <input type="text" placeholder="Username / Email" className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                  <input type="password" placeholder="Password" className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                  <div className="flex justify-between items-center px-1">
+                    <button onClick={() => setAuthView('forgot')} className="text-green-600 text-sm font-bold">Forgot Password?</button>
+                  </div>
+                  <button onClick={() => { setUser({name: 'Admin', isGuest: false}); setView('main'); }} className="w-full py-4 bg-green-600 text-white rounded-xl font-black text-lg shadow-lg shadow-green-100">Sign In</button>
+                  <div className="relative py-4">
+                    <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-100"></div></div>
+                    <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-4 text-gray-400 font-bold tracking-widest">Or Access Mode</span></div>
+                  </div>
+                  <button onClick={() => { setUser({name: 'Guest User', isGuest: true}); setView('main'); }} className="w-full py-4 border-2 border-gray-100 text-gray-600 rounded-xl font-black text-lg hover:bg-gray-50 transition-colors flex items-center justify-center gap-2">
+                    <Monitor className="w-5 h-5" /> Continue as Guest
+                  </button>
+                  <p className="text-center text-sm mt-6 text-gray-500">New here? <button onClick={() => setAuthView('register')} className="text-green-600 font-black underline">Create Account</button></p>
+                </div>
+              </div>
+            )}
+            {authView === 'register' && (
+              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+                <div className="flex items-center gap-3 mb-6">
+                   <div className="bg-green-600 p-2 rounded-lg"><Win11Symbol className="w-6 h-6" /></div>
+                  <h3 className="text-3xl font-black text-gray-900 tracking-tighter">Register</h3>
+                </div>
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <input type="text" placeholder="Name" className="p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                    <input type="text" placeholder="Surname" className="p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <input type="text" placeholder="MM" className="p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none" />
+                    <input type="text" placeholder="DD" className="p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none" />
+                    <input type="text" placeholder="YYYY" className="p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none" />
+                  </div>
+                  <input type="password" placeholder="Password" className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                  <input type="password" placeholder="Confirm Password" className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 ring-green-600" />
+                  <button onClick={() => { setUser({name: 'Admin', isGuest: false}); setView('main'); }} className="w-full py-4 bg-green-600 text-white rounded-xl font-black shadow-lg shadow-green-100">Complete Registration</button>
+                  <p className="text-center text-sm mt-6 text-gray-500">Already a member? <button onClick={() => setAuthView('login')} className="text-green-600 font-black">Login</button></p>
+                </div>
+              </div>
+            )}
+            {authView === 'forgot' && (
+              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+                <div className="flex items-center gap-3 mb-6">
+                   <div className="bg-green-600 p-2 rounded-lg"><Win11Symbol className="w-6 h-6" /></div>
+                  <h3 className="text-3xl font-black text-gray-900 tracking-tighter">Reset</h3>
+                </div>
+                <p className="text-gray-500 mb-6 text-sm">Enter your registered email to receive a recovery link.</p>
+                <input type="email" placeholder="Email Address" className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl mb-4 outline-none focus:ring-2 ring-green-600" />
+                <button onClick={() => setAuthView('login')} className="w-full py-4 bg-green-600 text-white rounded-xl font-black shadow-lg shadow-green-100">Send Reset Link</button>
+                <button onClick={() => setAuthView('login')} className="w-full mt-4 text-gray-400 font-bold hover:text-gray-600 transition-colors">Back to Login</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const SidebarItem = ({ id, label, icon }) => (
+    <button 
+      onClick={() => setMainTab(id)}
+      className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 font-bold text-lg mb-2 ${
+        mainTab === id ? 'bg-green-600 text-white shadow-xl shadow-green-100' : 'text-gray-500 hover:bg-green-50 hover:text-green-600'
+      }`}
+    >
+      <IonIcon name={icon} className="text-2xl" />
+      <span className={!isSidebarOpen ? 'hidden lg:hidden' : 'block'}>{label}</span>
+    </button>
+  );
+
+  const MainLayout = ({ children }) => (
+    <div className={`flex h-screen overflow-hidden ${isDarkMode ? 'bg-slate-950 text-white' : 'bg-gray-50 text-gray-900'}`}>
+      {/* System Notification Toast */}
+      {systemMessage && (
+        <div className={`fixed top-10 left-1/2 -translate-x-1/2 z-[100] animate-in slide-in-from-top-10 flex items-center gap-3 px-6 py-4 rounded-2xl shadow-2xl font-black ${
+          systemMessage.type === 'danger' ? 'bg-red-600 text-white' : 'bg-green-600 text-white'
+        }`}>
+          <Bell className="w-5 h-5" /> {systemMessage.text}
+        </div>
+      )}
+
+      <aside className={`bg-white border-r border-gray-100 flex flex-col transition-all duration-500 z-50 ${isSidebarOpen ? 'w-80' : 'w-24'}`}>
+        <div className="p-8 flex items-center gap-4 mb-8">
+          <div className="bg-green-600 text-white p-3 rounded-xl shadow-lg"><Win11Symbol className="w-6 h-6" /></div>
+          <span className={`text-2xl font-black tracking-tighter ${!isSidebarOpen ? 'hidden' : 'block'}`}>WINHUB</span>
+        </div>
+        
+        <nav className="flex-1 px-4 overflow-y-auto">
+          <SidebarItem id="home" label="Home" icon="home-outline" />
+          <SidebarItem id="service" label="Service" icon="briefcase-outline" />
+          <SidebarItem id="about" label="About" icon="information-circle-outline" />
+          <SidebarItem id="course" label="Course List" icon="book-outline" />
+          <SidebarItem id="contact" label="Contact" icon="mail-outline" />
+        </nav>
+
+        <div className="p-4 border-t border-gray-100 space-y-2">
+          <SidebarItem id="settings" label="Settings" icon="settings-outline" />
+          {user?.isGuest ? (
+            <button onClick={() => setView('auth')} className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl font-bold text-lg text-green-600 hover:bg-green-50">
+              <LogIn className="text-2xl" />
+              <span className={!isSidebarOpen ? 'hidden' : 'block'}>Sign In</span>
+            </button>
+          ) : (
+            <button onClick={() => { setUser(null); setView('auth'); }} className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl font-bold text-lg text-red-500 hover:bg-red-50">
+              <IonIcon name="log-out-outline" className="text-2xl" />
+              <span className={!isSidebarOpen ? 'hidden' : 'block'}>Logout</span>
+            </button>
+          )}
+        </div>
+      </aside>
+
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="bg-green-600 text-white p-6 flex items-center justify-between shadow-lg z-10">
+          <div className="flex items-center gap-4">
+            <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <IonIcon name={isSidebarOpen ? "chevron-back-outline" : "menu-outline"} className="text-3xl" />
+            </button>
+            <h2 className="text-xl font-black uppercase tracking-widest">{mainTab}</h2>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="font-bold opacity-90 hidden sm:block">
+              {user?.isGuest ? 'Guest Access' : `Signed in as ${user?.name}`}
+            </span>
+            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-black border border-white/30">
+              {user?.name?.[0]}
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 overflow-y-auto p-6 md:p-12 relative scroll-smooth">
+          {children}
+          
+          <footer className="mt-20 py-8 border-t border-gray-200 text-center">
+            <p className="text-gray-400 font-bold uppercase text-[10px] tracking-widest mb-2">WinHub Learning Portal &bull; Enterprise Edition</p>
+            <div className="inline-block px-4 py-1 bg-gray-100 rounded-full text-[10px] font-black text-gray-400 uppercase">No Copyright Reserved</div>
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className={isDarkMode ? 'dark' : ''}>
+      {view === 'main' ? (
+        <MainLayout>
+          {mainTab === 'home' && (
+            <div className="animate-in fade-in slide-in-from-bottom-10">
+              <div className="bg-gradient-to-br from-green-600 to-green-800 p-8 md:p-16 rounded-[3.5rem] text-white shadow-2xl mb-12 relative overflow-hidden">
+                <Win11Symbol className="absolute top-10 right-10 w-64 h-64 opacity-10 pointer-events-none rotate-12" />
+                <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">Welcome to the Academy</h1>
+                <p className="text-lg md:text-xl opacity-90 max-w-2xl mb-10 leading-relaxed font-medium">
+                  WinHub is your digital gateway to mastering Windows 11 architecture. We bridge the gap between user interface and core system kernels.
+                </p>
+                <button onClick={() => setMainTab('course')} className="px-10 py-5 bg-white text-green-600 rounded-2xl font-black text-lg shadow-xl hover:scale-105 active:scale-95 transition-all">Explore Versions</button>
+              </div>
+              <div className="grid md:grid-cols-3 gap-8">
+                {['Verified Content', 'Modern Architecture', 'AI Integration'].map((title, i) => (
+                  <div key={title} className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all">
+                    <div className="bg-green-50 text-green-600 p-4 rounded-2xl w-fit mb-6"><IonIcon name={['sparkles', 'code-slash-outline', 'cloud-done-outline'][i]} className="text-3xl" /></div>
+                    <h3 className="text-2xl font-black mb-4 tracking-tight">{title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">Detailed technical documentation covering TPM 2.0, Mica effects, and NPU-driven features in 24H2.</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {mainTab === 'service' && (
+            <div className="grid md:grid-cols-2 gap-10 animate-in fade-in zoom-in-95">
+               {[
+                { title: 'Enterprise Training', icon: 'business', desc: 'Step-by-step guides for corporate IT deployment and policy management.' },
+                { title: 'System Audits', icon: 'shield-lock', desc: 'Tools and documentation for verifying Windows security baselines.' },
+                { title: 'Developer SDKs', icon: 'code-slash', desc: 'Comprehensive guides for the Windows App SDK and WinUI 3 development.' },
+                { title: 'AI Integration', icon: 'sparkles', desc: 'Mastering Windows Copilot runtime and local NPU execution models.' }
+              ].map(s => (
+                <div key={s.title} className="bg-white p-12 rounded-[4rem] border border-gray-100 flex flex-col md:flex-row items-start gap-8 shadow-sm hover:shadow-lg transition-all group">
+                  <div className="bg-green-600 text-white p-6 rounded-3xl group-hover:scale-110 transition-transform"><IonIcon name={`${s.icon}-outline`} className="text-4xl" /></div>
+                  <div>
+                    <h4 className="text-3xl font-black mb-4 tracking-tighter">{s.title}</h4>
+                    <p className="text-gray-500 leading-relaxed font-medium">{s.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {mainTab === 'about' && (
+            <div className="max-w-4xl animate-in slide-in-from-left-10">
+              <h2 className="text-5xl font-black mb-10 tracking-tighter">About WinHub</h2>
+              <div className="bg-white p-10 md:p-14 rounded-[4rem] shadow-2xl text-xl leading-relaxed text-gray-600 space-y-8 border border-gray-50">
+                <div className="flex items-center gap-4 text-green-600 mb-4"><Win11Symbol className="w-10 h-10" /><span className="font-black text-2xl tracking-tight">The Vision</span></div>
+                <p>WinHub was founded to demystify the rapid evolution of Microsoft's operating system. As we move into the era of AI PCs, understanding the underlying kernel and shell changes is vital.</p>
+                <p>We provide hands-on labs and theoretical modules for systems administrators, developers, and enthusiasts worldwide.</p>
+              </div>
+            </div>
+          )}
+          {mainTab === 'course' && (
+            <div className="space-y-12 animate-in fade-in slide-in-from-bottom-5">
+              {WINDOWS_VERSIONS.map(v => (
+                <div key={v.version} className="bg-white p-10 rounded-[4rem] border border-gray-100 flex flex-col lg:flex-row gap-12 items-center hover:shadow-2xl transition-all">
+                  <div className="relative"><img src={v.image} className="w-full lg:w-96 h-64 object-cover rounded-[2.5rem] shadow-xl" alt={v.version} /><div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-2 rounded-2xl font-black text-green-600 text-sm shadow-sm">{v.version}</div></div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-4 mb-6"><h3 className="text-4xl font-black tracking-tight">{v.version}</h3><span className="bg-green-100 text-green-700 px-5 py-2 rounded-full font-black text-xs uppercase tracking-widest">{v.codeName}</span></div>
+                    <div className="grid md:grid-cols-2 gap-10 mb-8">
+                      <div><p className="font-black text-green-600 uppercase text-[10px] tracking-[0.2em] mb-3">Highlights</p><ul className="space-y-2">{v.features.map(f => (<li key={f} className="flex items-center gap-2 text-gray-500 font-bold text-sm"><CheckCircle2 className="w-4 h-4 text-green-500" /> {f}</li>))}</ul></div>
+                      <div><p className="font-black text-green-600 uppercase text-[10px] tracking-[0.2em] mb-3">Architectural Role</p><p className="text-sm text-gray-500 font-medium leading-relaxed">{v.functions}</p></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {mainTab === 'contact' && (
+             <div className="grid lg:grid-cols-2 gap-20 animate-in slide-in-from-right-10">
+              <div>
+                <h2 className="text-5xl font-black mb-8 tracking-tighter">Support</h2>
+                <div className="space-y-6">
+                  <div className="bg-white p-8 rounded-[3rem] flex items-center gap-6 shadow-sm border border-gray-50">
+                    <div className="bg-green-600 text-white p-5 rounded-2xl"><IonIcon name="mail-unread-outline" className="text-3xl" /></div>
+                    <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email Support</p><p className="text-2xl font-black tracking-tight">support@winhub.edu</p></div>
+                  </div>
+                  <div className="bg-white p-8 rounded-[3rem] flex items-center gap-6 shadow-sm border border-gray-50">
+                    <div className="bg-green-600 text-white p-5 rounded-2xl"><IonIcon name="call-outline" className="text-3xl" /></div>
+                    <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Hotline</p><p className="text-2xl font-black tracking-tight">+1 (800) WIN-HUB</p></div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white p-10 md:p-14 rounded-[4rem] shadow-2xl space-y-6 border border-gray-50">
+                <input type="text" placeholder="Your Name" className="w-full p-5 bg-gray-50 rounded-2xl border border-gray-100 outline-none focus:ring-2 ring-green-600 font-medium" />
+                <textarea placeholder="How can we assist you today?" rows="5" className="w-full p-5 bg-gray-50 rounded-2xl border border-gray-100 outline-none focus:ring-2 ring-green-600 font-medium" />
+                <button className="w-full py-5 bg-green-600 text-white rounded-[2rem] font-black text-xl shadow-xl shadow-green-100 hover:scale-[1.02] active:scale-95 transition-all">Send Message</button>
+              </div>
+            </div>
+          )}
+          {mainTab === 'settings' && (
+            <div className="max-w-4xl space-y-8 animate-in zoom-in-95">
+              <div className="flex items-center justify-between mb-10">
+                <h2 className="text-5xl font-black tracking-tighter">Settings</h2>
+                <button onClick={() => setMainTab('home')} className="px-8 py-4 bg-gray-100 rounded-2xl font-bold hover:bg-gray-200 transition-colors flex items-center gap-3"><IonIcon name="close-circle-outline" className="text-2xl" /> Close</button>
+              </div>
+              <div className="bg-white p-12 rounded-[4rem] border border-gray-100 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div><h4 className="text-3xl font-black tracking-tight mb-2">Interface Theme</h4><p className="text-gray-500 font-medium">Toggle between light and dark mode views.</p></div>
+                <button onClick={() => setIsDarkMode(!isDarkMode)} className={`px-10 py-5 rounded-[2rem] font-black text-lg transition-all shadow-lg ${isDarkMode ? 'bg-slate-900 text-white shadow-slate-200' : 'bg-gray-100 text-gray-900'}`}>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</button>
+              </div>
+              <div className="grid md:grid-cols-2 gap-10">
+                <div className="bg-white p-10 rounded-[4rem] border border-gray-100 shadow-lg">
+                  <h4 className="text-2xl font-black mb-3">Reset Data</h4>
+                  <p className="text-gray-400 font-medium text-sm mb-8 leading-relaxed">Wipes local module progress and test history.</p>
+                  <button onClick={handleResetProgress} className="w-full py-5 bg-orange-50 text-orange-600 rounded-[2rem] font-black flex items-center justify-center gap-2">
+                    <RefreshCw className="w-5 h-5" /> Reset Academy Data
+                  </button>
+                </div>
+                <div className="bg-white p-10 rounded-[4rem] border border-gray-100 shadow-lg">
+                  <h4 className="text-2xl font-black mb-3">Clear Storage</h4>
+                  <p className="text-gray-400 font-medium text-sm mb-8 leading-relaxed">Clears active session cache and system tokens.</p>
+                  <button onClick={handleFlushSession} className="w-full py-5 bg-gray-100 text-gray-600 rounded-[2rem] font-black flex items-center justify-center gap-2">
+                    <Trash2 className="w-5 h-5" /> Flush Session
+                  </button>
+                </div>
+              </div>
+              <div className="bg-red-50 p-10 md:p-14 rounded-[4.5rem] border-2 border-red-100 border-dashed">
+                <h4 className="text-3xl font-black text-red-900 mb-4 tracking-tighter">Danger Zone</h4>
+                <p className="text-red-700/60 mb-10 leading-relaxed font-medium">Deactivating your account or clearing guest access will reset all local preferences and certifications.</p>
+                <button onClick={handleDeleteAccount} className="w-full py-6 bg-red-600 text-white rounded-[2.5rem] font-black text-xl shadow-2xl shadow-red-200 hover:bg-red-700 active:scale-95 transition-all">Delete Everything</button>
+              </div>
+            </div>
+          )}
+        </MainLayout>
+      ) : null}
+    </div>
+  );
+}
